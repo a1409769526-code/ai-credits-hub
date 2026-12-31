@@ -1,0 +1,71 @@
+{
+  "_readme": "AI积分管家配置示例。复制为 config.json 后按需修改；以 _ 开头的键只是说明，程序会忽略。相对路径相对于项目目录，支持 ~ 与环境变量。字段说明见 README「配置说明 / Configuration」。",
+  "data_file": "data/credits.json",
+  "log_file": "data/app.log",
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8765,
+    "open_browser": true
+  },
+  "default_refresh_time": "00:00",
+  "adapter_modules": [],
+  "schedule": {
+    "enabled": true,
+    "remind_at": "10:05",
+    "remind_per_tool": {},
+    "catch_up": true,
+    "grace_minutes": 120,
+    "tick_seconds": 30,
+    "open_dashboard": true,
+    "open_clients": false,
+    "notify_command": "",
+    "dashboard_url": "http://127.0.0.1:8765/",
+    "expiry_remind_hours": 24,
+    "notify_failure": false,
+    "claim_at": "10:10",
+    "claim_per_tool": {},
+    "claim_jitter_seconds": 0,
+    "claim_catch_up": true,
+    "claim_grace_minutes": 0,
+    "batch_offset_minutes": 5
+  },
+  "claim": {"lock_wait_seconds": 0.0, "budget_seconds": 120.0},
+  "tools": {
+    "workbuddy": {
+      "enabled": true,
+      "launch_command": "/opt/WorkBuddy/workbuddy",
+      "launch_args": [],
+      "launch_url": "",
+      "expiry_days": null,
+      "ui_profile": {},
+      "_hint": "macOS：launch_command=\"open\"，launch_args=[\"-a\", \"<应用名>\"]；Windows：launch_command=\"<客户端 .exe 完整路径>\"；Linux：launch_command=\"<可执行文件名或路径>\"。留空时看板只提示如何配置，不会报错。ui_profile 可覆盖适配器内置的相对比例坐标/阈值（见 README 自动领取）。"
+    },
+    "qoder-cn": {
+      "enabled": true,
+      "launch_command": "/path/to/Qoder-CN/qoder-cn",
+      "launch_args": [],
+      "launch_url": "",
+      "expiry_days": null,
+      "ui_profile": {},
+      "_hint": "同上；若奖励中心有网页版，也可只填 launch_url（http/https），点击“打开客户端”时会在浏览器打开。"
+    },
+    "trae-cn": {
+      "enabled": true,
+      "launch_command": "/path/to/trae-cn/trae-cn",
+      "launch_args": [],
+      "launch_url": "",
+      "expiry_days": null,
+      "ui_profile": {},
+      "_hint": "同上；占位路径请改成国内版客户端可执行文件的实际路径（安装或解压目录下的 trae-cn），不要指向国际版 Trae。expiry_days 填正数表示积分有效天数，用于到期提醒；留 null 表示未知。"
+    },
+    "zcode": {
+      "enabled": true,
+      "launch_command": "/usr/bin/zcode",
+      "launch_args": [],
+      "launch_url": "",
+      "expiry_days": null,
+      "ui_profile": {},
+      "_hint": "Weekend Build（周五21:00/周六00:00 两批，每批1亿 GLM-5.4 tokens，限量）。已校准并默认启用：自动识别客户端日志(~/.zcode/v2/logs)中的已领记录并防止重复领取；活动卡片的点击路径未校准，自动 claim 只截图识别、绝不点击，请按入口手动领取。"
+    }
+  }
+}
